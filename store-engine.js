@@ -1,8 +1,8 @@
-
 // 1. إعدادات السحابة والحماية والواتساب
 const STORE_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbwPDaxkkwEKoJ46KYO6UKcfb9v8QsoOR-NNtZVtdfvpa82FVYjbIgcLI9ZowYVbrDMO/exec';
 const STORE_ADMIN_PIN = '2026';
-const WHATSAPP_NUMBER = '218910000000'; // ضع رقم واتساب المبيعات الخاص بشركة HMA
+const WHATSAPP_MAIN = '218931458549';      // الرقم الأساسي لاستقبال الطلبات (ليبيا)
+const WHATSAPP_SECONDARY = '249998040864'; // الرقم الإضافي لخدمة العملاء (السودان)
 
 // منتجات افتراضية تظهر فوراً حتى تضيف منتجاتك في السحابة
 let catalog = [
@@ -248,82 +248,16 @@ async function submitOrder() {
     `• العميل: ${name}\n` +
     `• الهاتف: ${phone}\n` +
     `• التوصيل: ${cityText}\n` +
-    `• المنتجات:\n${cart.map(i => `  - ${i.name} (الكمية: ${i.qty}) = ${i.price * i.qty} د.ل`).join('\n')}\n` +
+    `• المنتجات:\n${cart.map(i => `  - ${i.name} (الكمية: ${i.qty}) =${i.price * i.qty} د.ل`).join('\n')}\n` +
     `• الخصم: ${calc.discount} د.ل\n` +
-    `• الإجمالي النهائي: ${finalTotal} د.ل`;
+    `• الإجمالي النهائي: ${finalTotal} د.ل\n` +
+    `• أرقام التواصل المباشر: +${WHATSAPP_MAIN} | +${WHATSAPP_SECONDARY}`;
 
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open(`https://wa.me/${WHATSAPP_MAIN}?text=${encodeURIComponent(msg)}`, '_blank');
   cart = [];
   updateCartUI();
   toggleCart(false);
 }
 
 function contactSupport() {
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('مرحباً فريق خدمة العملاء في شركة HMA، لدي استفسار بخصوص منتجات المتجر.')}`, '_blank');
-}
-
-// لوحة الإدارة السرية للمتجر
-function openAdminModal() {
-  document.getElementById('adminModal').style.display = 'flex';
-}
-function closeAdminModal() {
-  document.getElementById('adminModal').style.display = 'none';
-}
-function unlockStoreAdmin() {
-  if (document.getElementById('storePinInput').value.trim() === STORE_ADMIN_PIN) {
-    document.getElementById('adminPinView').style.display = 'none';
-    document.getElementById('adminManageView').style.display = 'block';
-    renderAdminProducts();
-  } else {
-    alert('رمز الإدارة غير صحيح!');
-  }
-}
-
-function renderAdminProducts() {
-  document.getElementById('adminProductsList').innerHTML = catalog.map(p => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #1e293b;font-size:0.82rem;">
-      <span>${p.name} (${p.price} د.ل)</span>
-      <button type="button" style="background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;" onclick="deleteStoreProduct('${p.id}')">حذف</button>
-    </div>
-  `).join('');
-}
-
-async function saveNewProduct() {
-  const name = document.getElementById('pName').value.trim();
-  const price = Number(document.getElementById('pPrice').value);
-  if (!name || !price) return alert('يرجى إدخال اسم المنتج وسعر البيع.');
-
-  const prod = {
-    id: 'PRD-' + Math.floor(100 + Math.random() * 900),
-    name,
-    category: document.getElementById('pCat').value,
-    cost: Number(document.getElementById('pCost').value) || 0,
-    price,
-    image: document.getElementById('pImage').value.trim(),
-    desc: document.getElementById('pDesc').value.trim(),
-    inStock: document.getElementById('pStock').value
-  };
-
-  catalog.unshift(prod);
-  renderCatalog();
-  renderAdminProducts();
-
-  await fetch(STORE_CLOUD_URL, {
-    method: 'POST',
-    body: JSON.stringify({ action: 'save_product', product: prod })
-  });
-  alert('تم نشر المنتج وحفظه سحابياً بنجاح!');
-}
-
-async function deleteStoreProduct(id) {
-  if (!confirm('حذف هذا المنتج نهائياً؟')) return;
-  catalog = catalog.filter(p => String(p.id) !== String(id));
-  renderCatalog();
-  renderAdminProducts();
-  await fetch(STORE_CLOUD_URL, {
-    method: 'POST',
-    body: JSON.stringify({ action: 'delete_product', id })
-  });
-}
-
-loadCatalogFromCloud();
+  const useSecondary = confirm('اختر رقم خدمة العملاء:\n• اضغط (موافق / OK) للتواصل عبر
