@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر HMA | للتجارة والخدمات والحلول الرقمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="store.css">
+</head>
+<body>
+
+  <header class="store-header">
+    <div class="brand-box" ondblclick="openAdminModal()">
+      <div class="brand-logo">H</div>
+      <div>
+        <h1>متجر HMA</h1>
+        <span>التجارة • التوريدات • الحلول الرقمية</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-support" onclick="contactSupport()">واتساب الدعم</button>
+      <button type="button" class="btn-cart" onclick="toggleCart(true)">
+        🛒 السلة (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-bar">
+    <div class="hero-content">
+      <h2>تسوق بذكاء مع منظومة HMA التجارية</h2>
+      <p id="syncStatus">● جاري مزامنة المنتجات والأسعار من السحابة...</p>
+      <div class="search-filter-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج أو خدمة..." oninput="renderCatalog()">
+        <div class="categories-tabs" id="categoryTabs">
+          <button type="button" class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+          <button type="button" class="cat-btn" onclick="setCategory('إلكترونيات وملحقات', this)">إلكترونيات</button>
+          <button type="button" class="cat-btn" onclick="setCategory('أجهزة ومعدات', this)">أجهزة ومعدات</button>
+          <button type="button" class="cat-btn" onclick="setCategory('سلع وتوريدات', this)">سلع وتوريدات</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="catalog-container">
+    <div id="productsGrid" class="products-grid"></div>
+  </main>
+
+  <div id="cartOverlay" class="overlay" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="drawer-header">
+      <h3>سلة المشتريات</h3>
+      <button type="button" class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items-list"></div>
+
+    <div class="cart-checkout-box">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="كود الخصم (مثل HMA10)">
+        <button type="button" onclick="applyPromo()">تطبيق</button>
+      </div>
+      <p id="promoMsg" class="promo-msg"></p>
+
+      <div class="summary-lines">
+        <div><span>المجموع الفرعي:</span><strong id="sumSub">0 د.ل</strong></div>
+        <div><span>الخصم الذكي:</span><strong id="sumDisc" style="color:#10b981;">0 د.ل</strong></div>
+        <div><span>التوصيل:</span><strong id="sumShip">0 د.ل</strong></div>
+        <div class="total-line"><span>الإجمالي النهائي:</span><strong id="sumFinal">0 د.ل</strong></div>
+      </div>
+
+      <input type="text" id="custName" placeholder="الاسم الكامل *" class="checkout-input">
+      <input type="tel" id="custPhone" placeholder="رقم الهاتف / واتساب *" class="checkout-input">
+      <select id="custCity" class="checkout-input" onchange="updateCartSummary()">
+        <option value="0">استلام من مقر الشركة (مجاناً)</option>
+        <option value="15">توصيل داخل طرابلس (15 د.ل)</option>
+        <option value="30">شحن للمدن الأخرى (30 د.ل)</option>
+      </select>
+
+      <button type="button" class="btn-checkout" onclick="submitOrder()">
+        إتمام الطلب وإرساله عبر واتساب ✅
+      </button>
+    </div>
+  </aside>
+
+  <div id="adminModal" class="modal-backdrop">
+    <div class="admin-modal">
+      <div class="drawer-header">
+        <h3>لوحة إدارة منتجات المتجر (HMA)</h3>
+        <button type="button" class="close-btn" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="adminPinView">
+        <p>أدخل رمز الإدارة للمتابعة:</p>
+        <input type="password" id="storePinInput" placeholder="رمز PIN" class="checkout-input">
+        <button type="button" class="btn-checkout" onclick="unlockStoreAdmin()">دخول</button>
+      </div>
+
+      <div id="adminManageView" style="display:none;">
+        <h4>إضافة منتج جديد للسحابة</h4>
+        <input type="text" id="pName" placeholder="اسم المنتج *" class="checkout-input">
+        <select id="pCat" class="checkout-input">
+          <option value="إلكترونيات وملحقات">إلكترونيات وملحقات</option>
+          <option value="أجهزة ومعدات">أجهزة ومعدات</option>
+          <option value="سلع وتوريدات">سلع وتوريدات</option>
+        </select>
+        <div style="display:flex;gap:8px;">
+          <input type="number" id="pCost" placeholder="التكلفة (سري)" class="checkout-input">
+          <input type="number" id="pPrice" placeholder="سعر البيع *" class="checkout-input">
+        </div>
+        <input type="url" id="pImage" placeholder="رابط صورة المنتج (URL)" class="checkout-input">
+        <input type="text" id="pDesc" placeholder="وصف مختصر للمنتج" class="checkout-input">
+        <select id="pStock" class="checkout-input">
+          <option value="yes">متوفر في المخزون</option>
+          <option value="no">نفدت الكمية</option>
+        </select>
+        <button type="button" class="btn-checkout" onclick="saveNewProduct()">حفظ ونشر المنتج سحابياً</button>
+
+        <h4 style="margin-top:16px;">المنتجات الحالية</h4>
+        <div id="adminProductsList" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="store-footer">
+    <p>© 2026 شركة HMA للتجارة والخدمات — جميع الحقوق محفوظة</p>
+    <button type="button" class="admin-trigger" onclick="openAdminModal()">🔒 إدارة المتجر</button>
+  </footer>
+
+  <script src="store-engine.js"></script>
+</body>
+</html>
 
