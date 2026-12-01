@@ -44,8 +44,16 @@ let appliedPromoCode = '';
 async function loadCatalogFromCloud() {
   const statusEl = document.getElementById('syncStatus');
   try {
-    const res = await fetch(STORE_CLOUD_URL);
-    const data = await res.json();
+    const res = await fetch(STORE_CLOUD_URL, { redirect: 'follow' });
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (parseErr) {
+      statusEl.innerText = '● السحابة تطلب إذن دخول (Authorization) أو الرابط غير صحيح';
+      renderCatalog();
+      return;
+    }
     if (data.status === 'ok' && Array.isArray(data.products) && data.products.length > 0) {
       catalog = data.products.map(p => ({
         ...p,
@@ -56,10 +64,10 @@ async function loadCatalogFromCloud() {
     } else if (data.status === 'ok') {
       statusEl.innerText = '● متصل بالسحابة (أضف باقاتك من زر 🔒 إدارة المتجر بالأسفل)';
     } else {
-      statusEl.innerText = '● وضع العمل دون اتصال';
+      statusEl.innerText = '● خطأ من السحابة: ' + (data.message || text.slice(0, 60));
     }
   } catch (e) {
-    statusEl.innerText = '● وضع العمل دون اتصال';
+    statusEl.innerText = '● خطأ اتصال: ' + e.message;
   }
   renderCatalog();
 }
