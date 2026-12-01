@@ -31,12 +31,12 @@
       <h2>تسوق بذكاء مع منظومة HMA التجارية</h2>
       <p id="syncStatus">● جاري مزامنة المنتجات والأسعار من السحابة...</p>
       <div class="search-filter-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن منتج أو خدمة..." oninput="renderCatalog()">
+        <input type="text" id="searchInput" placeholder="ابحث عن باقة أو خدمة رقمية..." oninput="renderCatalog()">
         <div class="categories-tabs" id="categoryTabs">
           <button type="button" class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
-          <button type="button" class="cat-btn" onclick="setCategory('إلكترونيات وملحقات', this)">إلكترونيات</button>
-          <button type="button" class="cat-btn" onclick="setCategory('أجهزة ومعدات', this)">أجهزة ومعدات</button>
-          <button type="button" class="cat-btn" onclick="setCategory('سلع وتوريدات', this)">سلع وتوريدات</button>
+          <button type="button" class="cat-btn" onclick="setCategory('الاستضافة والنطاقات', this)">الاستضافة والنطاقات</button>
+          <button type="button" class="cat-btn" onclick="setCategory('تطوير المواقع والمتاجر', this)">تطوير المواقع والمتاجر</button>
+          <button type="button" class="cat-btn" onclick="setCategory('الأنظمة الذكية', this)">الأنظمة الذكية</button>
         </div>
       </div>
     </div>
@@ -65,14 +65,14 @@
       <div class="summary-lines">
         <div><span>المجموع الفرعي:</span><strong id="sumSub">0 د.ل</strong></div>
         <div><span>الخصم الذكي:</span><strong id="sumDisc" style="color:#10b981;">0 د.ل</strong></div>
-        <div><span>التوصيل:</span><strong id="sumShip">0 د.ل</strong></div>
+        <div><span>التوصيل / التفعيل:</span><strong id="sumShip">0 د.ل</strong></div>
         <div class="total-line"><span>الإجمالي النهائي:</span><strong id="sumFinal">0 د.ل</strong></div>
       </div>
 
-      <input type="text" id="custName" placeholder="الاسم الكامل *" class="checkout-input">
+      <input type="text" id="custName" placeholder="الاسم الكامل أو اسم الشركة *" class="checkout-input">
       <input type="tel" id="custPhone" placeholder="رقم الهاتف / واتساب *" class="checkout-input">
       <select id="custCity" class="checkout-input" onchange="updateCartSummary()">
-        <option value="0">استلام من مقر الشركة (مجاناً)</option>
+        <option value="0">تفعيل رقمي / استلام من مقر الشركة (مجاناً)</option>
         <option value="15">توصيل داخل طرابلس (15 د.ل)</option>
         <option value="30">شحن للمدن الأخرى (30 د.ل)</option>
       </select>
@@ -97,26 +97,26 @@
       </div>
 
       <div id="adminManageView" style="display:none;">
-        <h4>إضافة منتج جديد للسحابة</h4>
-        <input type="text" id="pName" placeholder="اسم المنتج *" class="checkout-input">
+        <h4>إضافة باقة أو منتج جديد للسحابة</h4>
+        <input type="text" id="pName" placeholder="اسم الباقة / المنتج *" class="checkout-input">
         <select id="pCat" class="checkout-input">
-          <option value="إلكترونيات وملحقات">إلكترونيات وملحقات</option>
-          <option value="أجهزة ومعدات">أجهزة ومعدات</option>
-          <option value="سلع وتوريدات">سلع وتوريدات</option>
+          <option value="الاستضافة والنطاقات">الاستضافة والنطاقات</option>
+          <option value="تطوير المواقع والمتاجر">تطوير المواقع والمتاجر</option>
+          <option value="الأنظمة الذكية">الأنظمة الذكية</option>
         </select>
         <div style="display:flex;gap:8px;">
           <input type="number" id="pCost" placeholder="التكلفة (سري)" class="checkout-input">
           <input type="number" id="pPrice" placeholder="سعر البيع *" class="checkout-input">
         </div>
-        <input type="url" id="pImage" placeholder="رابط صورة المنتج (URL)" class="checkout-input">
-        <input type="text" id="pDesc" placeholder="وصف مختصر للمنتج" class="checkout-input">
+        <input type="url" id="pImage" placeholder="رابط صورة الباقة (URL)" class="checkout-input">
+        <input type="text" id="pDesc" placeholder="وصف مختصر للمزايا" class="checkout-input">
         <select id="pStock" class="checkout-input">
-          <option value="yes">متوفر في المخزون</option>
-          <option value="no">نفدت الكمية</option>
+          <option value="yes">متاح للطلب</option>
+          <option value="no">غير متاح حالياً</option>
         </select>
-        <button type="button" class="btn-checkout" onclick="saveNewProduct()">حفظ ونشر المنتج سحابياً</button>
+        <button type="button" class="btn-checkout" onclick="saveNewProduct()">حفظ ونشر الباقة سحابياً</button>
 
-        <h4 style="margin-top:16px;">المنتجات الحالية</h4>
+        <h4 style="margin-top:16px;">الباقات والمنتجات الحالية</h4>
         <div id="adminProductsList" class="admin-list"></div>
       </div>
     </div>
