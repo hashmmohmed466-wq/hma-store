@@ -1,5 +1,5 @@
 // 1. إعدادات السحابة والحماية والواتساب
-const STORE_CLOUD_URL = 'https://script.google.com/macros/s/AKfycby31f4F169lFH0WXBVHTlGSfNOZWZUYLHruYST44pQsAyl-nHGZvNkoft3rrRPw/exec';
+const STORE_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbxqAVlywGMIaDf4dQ8xI7fv_TXL0C7yczqm7xc3ax0j3tMSBURjZqoWA0xntcWyPE1k/exec';
 const STORE_ADMIN_PIN = '2026';
 const WHATSAPP_MAIN = '218931458549';
 const WHATSAPP_SECONDARY = '249998040864';
@@ -53,8 +53,10 @@ async function loadCatalogFromCloud() {
         price: Number(p.price) || 0
       }));
       statusEl.innerText = '● متصل بالسحابة — الأسعار والمنتجات محدثة لحظياً';
-    } else {
+    } else if (data.status === 'ok') {
       statusEl.innerText = '● متصل بالسحابة (أضف باقاتك من زر 🔒 إدارة المتجر بالأسفل)';
+    } else {
+      statusEl.innerText = '● وضع العمل دون اتصال';
     }
   } catch (e) {
     statusEl.innerText = '● وضع العمل دون اتصال';
