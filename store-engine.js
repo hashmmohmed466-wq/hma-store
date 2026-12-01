@@ -7,32 +7,62 @@ const WHATSAPP_SECONDARY = '249998040864';
 let catalog = [
   {
     id: 'PRD-101',
-    name: 'باقة استضافة سحابية + نطاق رسمي (.com)',
+    name: 'باقة الانطلاقة: استضافة سحابية + نطاق (.com)',
     category: 'الاستضافة والنطاقات',
     cost: 130,
     price: 250,
     image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80',
-    desc: 'استضافة سريعة وآمنة للشركات والمتاجر مع شهادة SSL ودعم فني سنوي.',
+    desc: 'استضافة سريعة بسعة 10GB، نطاق رسمي لمدة سنة، شهادة أمان SSL، وبريد رسمي باسم شركتك.',
     inStock: 'yes'
   },
   {
     id: 'PRD-102',
-    name: 'إنشاء متجر إلكتروني سحابي متكامل',
-    category: 'تطوير المواقع والمتاجر',
-    cost: 400,
-    price: 1100,
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80',
-    desc: 'متجر إلكتروني متكامل مرتبط بسحابة Google Sheets وواتساب ولوحة إدارة.',
+    name: 'باقة الأعمال: استضافة فائقة + 5 إيميلات رسمية',
+    category: 'الاستضافة والنطاقات',
+    cost: 220,
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80',
+    desc: 'أداء عالٍ للشركات والمؤسسات، نسخ احتياطي أسبوعي، حماية متقدمة، ودعم فني متواصل.',
     inStock: 'yes'
   },
   {
     id: 'PRD-103',
-    name: 'نظام الموظف الرقمي الذكي',
+    name: 'تصميم موقع تعريفي احترافي للشركات',
+    category: 'تطوير المواقع والمتاجر',
+    cost: 300,
+    price: 750,
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80',
+    desc: 'موقع متجاوب مع الهواتف يعرض هوية شركتك وخدماتك مع ربط مباشر بالواتساب وخرائط جوجل.',
+    inStock: 'yes'
+  },
+  {
+    id: 'PRD-104',
+    name: 'إنشاء متجر إلكتروني سحابي متكامل (نظام HMA)',
+    category: 'تطوير المواقع والمتاجر',
+    cost: 450,
+    price: 1200,
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80',
+    desc: 'متجر سحابي سريع بلوحة تحكم لإدارة المنتجات والأسعار لحظياً، سلة ذكية، وربط مباشر بواتساب.',
+    inStock: 'yes'
+  },
+  {
+    id: 'PRD-105',
+    name: 'نظام الموظف الرقمي الذكي لخدمة العملاء',
     category: 'الأنظمة الذكية',
     cost: 350,
-    price: 850,
+    price: 900,
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80',
-    desc: 'نظام ذكاء اصطناعي آلي لخدمة العملاء والرد الفوري وإدارة الطلبات.',
+    desc: 'مساعد ذكاء اصطناعي مخصص للرد الآلي على استفسارات عملائك وتنظيم الحجوزات والطلبات على مدار الساعة.',
+    inStock: 'yes'
+  },
+  {
+    id: 'PRD-106',
+    name: 'منظومة الإدارة السحابية المخصصة (مؤسسات / عيادات)',
+    category: 'الأنظمة الذكية',
+    cost: 600,
+    price: 1600,
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80',
+    desc: 'نظام إداري متكامل ومخصص لإدارة العمليات اليومية، المخزون، أو الاستقبال والملفات بمزامنة فورية.',
     inStock: 'yes'
   }
 ];
@@ -46,14 +76,7 @@ async function loadCatalogFromCloud() {
   try {
     const res = await fetch(STORE_CLOUD_URL, { redirect: 'follow' });
     const text = await res.text();
-    let data;
-    try {
-      data = JSON.parse(text);
-    } catch (parseErr) {
-      statusEl.innerText = '● السحابة تطلب إذن دخول (Authorization) أو الرابط غير صحيح';
-      renderCatalog();
-      return;
-    }
+    const data = JSON.parse(text);
     if (data.status === 'ok' && Array.isArray(data.products) && data.products.length > 0) {
       catalog = data.products.map(p => ({
         ...p,
@@ -62,12 +85,12 @@ async function loadCatalogFromCloud() {
       }));
       statusEl.innerText = '● متصل بالسحابة — الأسعار والمنتجات محدثة لحظياً';
     } else if (data.status === 'ok') {
-      statusEl.innerText = '● متصل بالسحابة (أضف باقاتك من زر 🔒 إدارة المتجر بالأسفل)';
+      statusEl.innerText = '● متصل بالسحابة — الأسعار والمنتجات محدثة لحظياً';
     } else {
-      statusEl.innerText = '● خطأ من السحابة: ' + (data.message || text.slice(0, 60));
+      statusEl.innerText = '● وضع العمل دون اتصال';
     }
   } catch (e) {
-    statusEl.innerText = '● خطأ اتصال: ' + e.message;
+    statusEl.innerText = '● وضع العمل دون اتصال';
   }
   renderCatalog();
 }
