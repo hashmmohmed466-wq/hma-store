@@ -3,130 +3,327 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>متجر HMA | للتجارة والخدمات والحلول الرقمية</title>
+  <title>متجر HMA | التجارة والتوريدات والحلول الرقمية</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="store.css">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #131c31;
+      --bg-input: #1e293b;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #26334d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+
+    /* الهيدر العلوي */
+    header {
+      background: rgba(19, 28, 49, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; background: var(--primary); color: #022c22;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.4rem;
+    }
+    .brand-info h1 { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .brand-info span { font-size: 0.75rem; color: var(--text-muted); display: block; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-support {
+      background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-cart {
+      background: var(--accent); color: #1e1b04; border: none;
+      padding: 8px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* قسم الترحيب والبحث */
+    .hero { text-align: center; padding: 32px 20px 20px; max-width: 800px; margin: 0 auto; }
+    .hero h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 6px; }
+    #syncStatus { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 18px; }
+
+    .search-box { max-width: 550px; margin: 0 auto 20px; }
+    .search-box input {
+      width: 100%; padding: 12px 18px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: #fff; font-size: 0.95rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+
+    /* أزرار التصنيفات */
+    .categories {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+      padding: 0 16px 24px; max-width: 1050px; margin: 0 auto;
+    }
+    .cat-btn {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--primary); color: #022c22; border-color: var(--primary);
+    }
+
+    /* شبكة المنتجات */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px 50px; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+    }
+
+    .prod-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s;
+    }
+    .prod-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+
+    .prod-img-wrap { position: relative; height: 190px; background: #0f172a; }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .cat-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(15, 23, 42, 0.85); color: #e2e8f0;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+    }
+    .stock-badge {
+      position: absolute; bottom: 10px; left: 10px;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
+    }
+    .in-stock { background: rgba(16, 185, 129, 0.9); color: #022c22; }
+    .out-stock { background: rgba(239, 68, 68, 0.9); color: #fff; }
+
+    .prod-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .prod-body h3 { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .prod-body p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
+
+    .prod-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border); padding-top: 12px; gap: 10px;
+    }
+    .price-tag { font-size: 0.95rem; font-weight: 800; color: var(--accent); }
+    .btn-add {
+      background: var(--primary); color: #022c22; border: none;
+      padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-add:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+
+    /* الفوتر */
+    footer {
+      text-align: center; padding: 24px 16px; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.85rem;
+    }
+    .admin-trigger {
+      background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+      padding: 6px 14px; border-radius: 8px; margin-top: 10px; cursor: pointer; font-size: 0.8rem;
+    }
+
+    /* درج السلة الجانبي */
+    #cartOverlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200;
+    }
+    #cartDrawer {
+      position: fixed; top: 0; left: -100%; width: 100%; max-width: 400px; height: 100vh;
+      background: var(--bg-card); border-right: 1px solid var(--border); z-index: 201;
+      display: flex; flex-direction: column; transition: left 0.3s ease;
+    }
+    #cartDrawer.open { left: 0; }
+    .cart-header {
+      padding: 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-body { padding: 16px; overflow-y: auto; flex-grow: 1; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-controls button {
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-input); color: #fff; font-weight: 800; cursor: pointer;
+    }
+    .cart-form { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .cart-form input, .cart-form select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-input); color: #fff; font-size: 0.85rem;
+    }
+    .promo-row { display: flex; gap: 6px; }
+    .promo-row button {
+      background: var(--bg-input); color: var(--primary); border: 1px solid var(--primary);
+      padding: 0 14px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .summary-box {
+      background: var(--bg-dark); padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 0.85rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .summary-total {
+      border-top: 1px solid var(--border); padding-top: 8px; font-weight: 800;
+      font-size: 1rem; color: var(--accent);
+    }
+    .btn-checkout {
+      width: 100%; background: var(--primary); color: #022c22; border: none;
+      padding: 12px; border-radius: 10px; font-size: 0.95rem; font-weight: 800;
+      margin-top: 12px; cursor: pointer;
+    }
+
+    /* نافذة الإدارة */
+    #adminModal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      z-index: 300; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 20px;
+    }
+    .modal-box input, .modal-box select, .modal-box textarea {
+      width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-input); color: #fff; font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
 
-  <header class="store-header">
-    <div class="brand-box" ondblclick="openAdminModal()">
+  <!-- الهيدر -->
+  <header>
+    <div class="brand">
       <div class="brand-logo">H</div>
-      <div>
+      <div class="brand-info">
         <h1>متجر HMA</h1>
         <span>التجارة • التوريدات • الحلول الرقمية</span>
       </div>
     </div>
-
     <div class="header-actions">
-      <button type="button" class="btn-support" onclick="contactSupport()">واتساب الدعم</button>
-      <button type="button" class="btn-cart" onclick="toggleCart(true)">
-        🛒 السلة (<span id="cartCount">0</span>)
-      </button>
+      <button type="button" class="btn-support" onclick="contactSupport()">واتساب المبيعات</button>
+      <button type="button" class="btn-cart" onclick="toggleCart()">🛒 السلة (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
-  <section class="hero-bar">
-    <div class="hero-content">
-      <h2>تسوق بذكاء مع منظومة HMA التجارية</h2>
-      <p id="syncStatus">● جاري مزامنة المنتجات والأسعار من السحابة...</p>
-      <div class="search-filter-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن باقة أو خدمة رقمية..." oninput="renderCatalog()">
-        <div class="categories-tabs" id="categoryTabs">
-          <button type="button" class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
-          <button type="button" class="cat-btn" onclick="setCategory('الاستضافة والنطاقات', this)">الاستضافة والنطاقات</button>
-          <button type="button" class="cat-btn" onclick="setCategory('تطوير المواقع والمتاجر', this)">تطوير المواقع والمتاجر</button>
-          <button type="button" class="cat-btn" onclick="setCategory('الأنظمة الذكية', this)">الأنظمة الذكية</button>
-        </div>
-      </div>
+  <!-- القسم الترحيبي والبحث -->
+  <section class="hero">
+    <h2>تسوق بذكاء مع منظومة HMA التجارية</h2>
+    <div id="syncStatus">● جاري الاتصال بالسحابة...</div>
+    <div class="search-box">
+      <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ابحث عن هاتف، ثلاجة، شاشة، ساعة ذكية، أو إلكترونيات...">
     </div>
   </section>
 
-  <main class="catalog-container">
+  <!-- أزرار التصنيفات -->
+  <div class="categories">
+    <button type="button" class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+    <button type="button" class="cat-btn" onclick="setCategory('هواتف سامسونج', this)">هواتف سامسونج</button>
+    <button type="button" class="cat-btn" onclick="setCategory('هواتف آيفون', this)">هواتف آيفون</button>
+    <button type="button" class="cat-btn" onclick="setCategory('أجهزة كهربائية وشاشات', this)">أجهزة كهربائية وشاشات</button>
+    <button type="button" class="cat-btn" onclick="setCategory('ساعات ذكية', this)">ساعات ذكية</button>
+    <button type="button" class="cat-btn" onclick="setCategory('إكسسوارات واستيكرات', this)">إكسسوارات واستيكرات</button>
+    <button type="button" class="cat-btn" onclick="setCategory('إلكترونيات متنوعة', this)">إلكترونيات متنوعة</button>
+  </div>
+
+  <!-- شبكة المنتجات -->
+  <main class="container">
     <div id="productsGrid" class="products-grid"></div>
   </main>
 
-  <div id="cartOverlay" class="overlay" onclick="toggleCart(false)"></div>
-  <aside id="cartDrawer" class="cart-drawer">
-    <div class="drawer-header">
-      <h3>سلة المشتريات</h3>
-      <button type="button" class="close-btn" onclick="toggleCart(false)">✕</button>
+  <!-- الفوتر -->
+  <footer>
+    <p>© 2026 شركة HMA للتجارة والتوريدات والحلول الرقمية — جميع الحقوق محفوظة</p>
+    <button type="button" class="admin-trigger" onclick="openAdminModal()">🔒 إدارة المتجر</button>
+  </footer>
+
+  <!-- درج السلة -->
+  <div id="cartOverlay" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer">
+    <div class="cart-header">
+      <h3>🛒 سلة الطلب والتسعير</h3>
+      <button type="button" onclick="toggleCart(false)" style="background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;">✕</button>
     </div>
+    <div class="cart-body">
+      <div id="cartItems"></div>
 
-    <div id="cartItems" class="cart-items-list"></div>
+      <div class="cart-form">
+        <input type="text" id="custName" placeholder="الاسم الكريم أو اسم المحل">
+        <input type="tel" id="custPhone" placeholder="رقم الهاتف (واتساب)">
+        <select id="custCity" onchange="updateCartSummary()">
+          <option value="0">استلام مباشر / تسليم في الجوف</option>
+          <option value="25">توصيل داخل ليبيا (طرابلس / بنغازي / سبها)</option>
+          <option value="0">شحن وتوريد للسودان</option>
+        </select>
 
-    <div class="cart-checkout-box">
-      <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="كود الخصم (مثل HMA10)">
-        <button type="button" onclick="applyPromo()">تطبيق</button>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="كود الخصم (إن وجد)" style="margin:0;">
+          <button type="button" onclick="applyPromo()">تطبيق</button>
+        </div>
+        <small id="promoMsg" style="color:var(--primary);"></small>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>المجموع الفرعي:</span><span id="sumSub">يُحدد عبر واتساب</span></div>
+          <div class="summary-row"><span>الخصم:</span><span id="sumDisc">-0 د.ل</span></div>
+          <div class="summary-row"><span>الشحن / التوصيل:</span><span id="sumShip">0 د.ل</span></div>
+          <div class="summary-row summary-total"><span>الإجمالي:</span><span id="sumFinal">طلب عرض سعر</span></div>
+        </div>
+
+        <button type="button" class="btn-checkout" onclick="submitOrder()">إرسال الطلب عبر واتساب 🚀</button>
       </div>
-      <p id="promoMsg" class="promo-msg"></p>
-
-      <div class="summary-lines">
-        <div><span>المجموع الفرعي:</span><strong id="sumSub">0 د.ل</strong></div>
-        <div><span>الخصم الذكي:</span><strong id="sumDisc" style="color:#10b981;">0 د.ل</strong></div>
-        <div><span>التوصيل / التفعيل:</span><strong id="sumShip">0 د.ل</strong></div>
-        <div class="total-line"><span>الإجمالي النهائي:</span><strong id="sumFinal">0 د.ل</strong></div>
-      </div>
-
-      <input type="text" id="custName" placeholder="الاسم الكامل أو اسم الشركة *" class="checkout-input">
-      <input type="tel" id="custPhone" placeholder="رقم الهاتف / واتساب *" class="checkout-input">
-      <select id="custCity" class="checkout-input" onchange="updateCartSummary()">
-        <option value="0">تفعيل رقمي / استلام من مقر الشركة (مجاناً)</option>
-        <option value="15">توصيل داخل طرابلس (15 د.ل)</option>
-        <option value="30">شحن للمدن الأخرى (30 د.ل)</option>
-      </select>
-
-      <button type="button" class="btn-checkout" onclick="submitOrder()">
-        إتمام الطلب وإرساله عبر واتساب ✅
-      </button>
     </div>
   </aside>
 
-  <div id="adminModal" class="modal-backdrop">
-    <div class="admin-modal">
-      <div class="drawer-header">
-        <h3>لوحة إدارة منتجات المتجر (HMA)</h3>
-        <button type="button" class="close-btn" onclick="closeAdminModal()">✕</button>
+  <!-- نافذة إدارة المتجر -->
+  <div id="adminModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>🔒 لوحة إدارة متجر HMA</h3>
+        <button type="button" onclick="closeAdminModal()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
       </div>
 
       <div id="adminPinView">
-        <p>أدخل رمز الإدارة للمتابعة:</p>
-        <input type="password" id="storePinInput" placeholder="رمز PIN" class="checkout-input">
-        <button type="button" class="btn-checkout" onclick="unlockStoreAdmin()">دخول</button>
+        <input type="password" id="storePinInput" placeholder="أدخل رمز الإدارة (PIN)">
+        <button type="button" onclick="unlockStoreAdmin()" style="width:100%;background:var(--primary);color:#022c22;border:none;padding:10px;border-radius:8px;font-weight:800;cursor:pointer;">دخول الإدارة</button>
       </div>
 
       <div id="adminManageView" style="display:none;">
-        <h4>إضافة باقة أو منتج جديد للسحابة</h4>
-        <input type="text" id="pName" placeholder="اسم الباقة / المنتج *" class="checkout-input">
-        <select id="pCat" class="checkout-input">
-          <option value="الاستضافة والنطاقات">الاستضافة والنطاقات</option>
-          <option value="تطوير المواقع والمتاجر">تطوير المواقع والمتاجر</option>
-          <option value="الأنظمة الذكية">الأنظمة الذكية</option>
+        <h4 style="margin-bottom:8px;color:var(--primary);">+ إضافة صنف جديد للسحابة</h4>
+        <input type="text" id="pName" placeholder="اسم الصنف (مثال: ثلاجة سامسونج أو شاشة 55 بوصة)">
+        <select id="pCat">
+          <option value="هواتف سامسونج">هواتف سامسونج</option>
+          <option value="هواتف آيفون">هواتف آيفون</option>
+          <option value="أجهزة كهربائية وشاشات">أجهزة كهربائية وشاشات</option>
+          <option value="ساعات ذكية">ساعات ذكية</option>
+          <option value="إكسسوارات واستيكرات">إكسسوارات واستيكرات</option>
+          <option value="إلكترونيات متنوعة">إلكترونيات متنوعة</option>
         </select>
-        <div style="display:flex;gap:8px;">
-          <input type="number" id="pCost" placeholder="التكلفة (سري)" class="checkout-input">
-          <input type="number" id="pPrice" placeholder="سعر البيع *" class="checkout-input">
-        </div>
-        <input type="url" id="pImage" placeholder="رابط صورة الباقة (URL)" class="checkout-input">
-        <input type="text" id="pDesc" placeholder="وصف مختصر للمزايا" class="checkout-input">
-        <select id="pStock" class="checkout-input">
-          <option value="yes">متاح للطلب</option>
+        <input type="number" id="pCost" placeholder="التكلفة (اتركه 0 للتسعير حسب الكمية)">
+        <input type="number" id="pPrice" placeholder="سعر البيع (اتركه 0 ليظهر: حسب الكمية)">
+        <input type="url" id="pImage" placeholder="رابط صورة المنتج (اختياري)">
+        <textarea id="pDesc" rows="2" placeholder="وصف مختصر (متوفر جملة وقطاعي...)"></textarea>
+        <select id="pStock">
+          <option value="yes">متاح (جملة / قطاعي)</option>
           <option value="no">غير متاح حالياً</option>
         </select>
-        <button type="button" class="btn-checkout" onclick="saveNewProduct()">حفظ ونشر الباقة سحابياً</button>
+        <button type="button" onclick="saveNewProduct()" style="width:100%;background:var(--primary);color:#022c22;border:none;padding:10px;border-radius:8px;font-weight:800;margin-bottom:16px;cursor:pointer;">حفظ ونشر الصنف سحابياً</button>
 
-        <h4 style="margin-top:16px;">الباقات والمنتجات الحالية</h4>
-        <div id="adminProductsList" class="admin-list"></div>
+        <h4 style="margin-bottom:8px;color:var(--accent);">الأصناف الحالية في المتجر</h4>
+        <div id="adminProductsList" style="max-height:200px;overflow-y:auto;"></div>
       </div>
     </div>
   </div>
 
-  <footer class="store-footer">
-    <p>© 2026 شركة HMA للتجارة والخدمات — جميع الحقوق محفوظة</p>
-    <button type="button" class="admin-trigger" onclick="openAdminModal()">🔒 إدارة المتجر</button>
-  </footer>
-
-  <script src="store-engine.js"></script>
+  <script src="store-engine.js?v=3"></script>
 </body>
 </html>
